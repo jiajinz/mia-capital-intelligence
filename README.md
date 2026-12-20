@@ -67,3 +67,7 @@ Open the local URL that Streamlit prints.
 Reports are written to the ignored `tmp/coverage/` directory. Integration tests use pinned local PDFs in `data/raw/` and `MIA_STUDY_PDF_DIR`. Tests that need unavailable originals are skipped.
 
 The discovery workflow reports coverage for its discovery modules in the Actions summary. The `discovery-test-coverage` artifact is kept for 30 days.
+
+## License
+
+Original work in this repository is available under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE). It grants MIT-style permissions except to the excluded parties defined in the license. Third-party dependencies and underlying public records remain subject to their respective terms and rights.
