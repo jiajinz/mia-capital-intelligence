@@ -52,6 +52,7 @@ These events track official files found by the source monitor. A discovered or r
 - [Official PDF](<https://www.miami-airport.com/library/pdfdoc/Airport%20Stats/FY%202025-2026/October%202026%20Monthly%20%20Calendar%20Yr%20Traffic%20Report.pdf>) · 1 PDF pages.
 - SHA-256: `42dbed90892c51cc6e8f6f1744b6d38fb5069fc03d0725d24449ed2ddba71e72`.
 - Dataset: not included. No project or financial records added by this event.
+- [Discovery pull request](https://github.com/jiajinz/mia-capital-intelligence/pull/51).
 
 ### 2026-11-22T17:25:49+00:00 — Discovered
 
