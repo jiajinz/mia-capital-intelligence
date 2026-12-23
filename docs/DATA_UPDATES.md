@@ -6,7 +6,7 @@ This log records the official PDFs included in MIA Capital Intelligence and the 
 
 This entry documents the existing dataset as of November 17, 2026. It does not represent five PDFs newly added on this date. Their original ingestion dates are not recorded here.
 
-The dataset uses **five distinct PDFs**: two quarterly infrastructure reports and three monthly Aviation Capital Program reports. They provide **222 quarterly report entries**, **12 contract-month records covering four contracts**, and **five airport operations updates**. Operations updates reuse one of the quarterly PDFs.
+The dataset uses **six distinct PDFs**: three quarterly infrastructure reports and three monthly Aviation Capital Program reports. They provide **332 quarterly report entries**, **12 contract-month records covering four contracts**, and **five airport operations updates**. Operations updates reuse one of the quarterly PDFs.
 
 ### Quarterly project records
 
@@ -14,8 +14,11 @@ The dataset uses **five distinct PDFs**: two quarterly infrastructure reports an
   - File version (SHA-256): `eaf845f4fb746a69940f38fe4655d27b56ab42effdbf9cfdd1dbc746a0fba878`.
 - **Fourth Quarterly Report — January–March 2026.** [Official PDF, matter 261402](https://www.miamidade.gov/govaction/legistarfiles/Matters/Y2026/261402.pdf#page=12). Exhibit B, pages 12–13: **112 report entries**, including project IDs, descriptions and reported total cost estimates.
   - File version (SHA-256): `84751b451da8b7d5e06cad6b1c24c870e563de5669c5f07325033c446bbaeb2a`.
+- **Fifth Quarterly Report — April–June 2026.** [Official PDF, matter 261824](https://www.miamidade.gov/govaction/legistarfiles/Matters/Y2026/261824.pdf#page=15). Memo dated November 17, 2026 (Agenda Item 2(B)(6)), accepted by the Board of County Commissioners on November 17, 2026. Exhibit B, pages 15–16: **110 report entries**, including project IDs, descriptions and reported total cost estimates.
+  - File version (SHA-256): `63ebc1cea03e8bdc7a557c3af66d3df050fd01ea3cb38bc4e0f74a2e7e6cfbd6`.
+  - Verification: an independent reviewer accepted the source with conditions. Every Exhibit B row was extracted twice, by a table-grid extractor and by a character-position extractor, and the two agreed on all 110 IDs and amounts. Pages 1, 2, 12, 13, 15 and 16 were checked by eye; pages 3 to 11 and 14 were rendered only.
 
-Each entry is one row in one report. The same project ID can appear in both periods; 222 entries is not a count of unique projects.
+Each entry is one row in one report. The same project ID can appear in more than one period; 332 entries is not a count of unique projects.
 
 ### Contract spending records
 
@@ -41,6 +44,15 @@ The Dashboard implementation is documented in [PR #8](https://github.com/jiajinz
 
 These events track official files found by the source monitor. A discovered or revised file is not added to the application dataset by this log.
 
+### 2026-12-23T16:49:41+00:00 — Discovered
+
+**Oct**
+
+- Reporting period: 2026-10-01 to 2026-10-31.
+- [Official PDF](<https://www.miami-airport.com/library/pdfdoc/Airport%20Stats/FY%202025-2026/October%202026%20Monthly%20%20Calendar%20Yr%20Traffic%20Report.pdf>) · 1 PDF pages.
+- SHA-256: `42dbed90892c51cc6e8f6f1744b6d38fb5069fc03d0725d24449ed2ddba71e72`.
+- Dataset: not included. No project or financial records added by this event.
+
 ### 2026-11-22T17:25:49+00:00 — Discovered
 
 **Apr**
@@ -48,7 +60,7 @@ These events track official files found by the source monitor. A discovered or r
 - Reporting period: 2025-04-01 to 2025-04-30.
 - [Official PDF](<https://www.miami-airport.com/library/pdfdoc/Traffic%20Reports/2025/April%202025%20Monthly%20%20Calendar%20Yr%20Traffic%20Report.pdf>) · 1 PDF pages.
 - SHA-256: `54d39dbdc01421f59b2920a8007838af2c7365d4f060a7da5a99c79fff2c7659`.
-- Dataset: not included. No project or financial records added by this event.
+- Dataset: these exact bytes are admitted in the `traffic_monthly` series (`data/traffic/`), not in the project registry. No project or financial records added by this event.
 - [Discovery pull request](https://github.com/jiajinz/mia-capital-intelligence/pull/23).
 
 ### 2026-11-22T17:25:49+00:00 — Discovered
@@ -58,7 +70,7 @@ These events track official files found by the source monitor. A discovered or r
 - Reporting period: 2025-05-01 to 2025-05-31.
 - [Official PDF](<https://www.miami-airport.com/library/pdfdoc/Traffic%20Reports/2025/May%202025%20Monthly%20%20Calendar%20Yr%20Traffic%20Report.pdf>) · 1 PDF pages.
 - SHA-256: `77494d4d281d080de8c8cbdd11bdbf5d1f400998965125316268bf2d376ab974`.
-- Dataset: not included. No project or financial records added by this event.
+- Dataset: these exact bytes are admitted in the `traffic_monthly` series (`data/traffic/`), not in the project registry. No project or financial records added by this event.
 - [Discovery pull request](https://github.com/jiajinz/mia-capital-intelligence/pull/23).
 
 ### 2026-11-22T17:25:49+00:00 — Discovered
@@ -68,7 +80,7 @@ These events track official files found by the source monitor. A discovered or r
 - Reporting period: 2025-03-01 to 2025-03-31.
 - [Official PDF](<https://www.miami-airport.com/library/pdfdoc/Traffic%20Reports/2025/March%202025%20Monthly%20%20Calendar%20Yr%20Traffic%20Report%20Revised%20(002).pdf>) · 1 PDF pages.
 - SHA-256: `cf19fcda96c78ec4c5dfa66d7ad2a6efbe89d638511b4c29e2d4fc2e15c6c954`.
-- Dataset: not included. No project or financial records added by this event.
+- Dataset: these exact bytes are admitted in the `traffic_monthly` series (`data/traffic/`), not in the project registry. No project or financial records added by this event.
 - [Discovery pull request](https://github.com/jiajinz/mia-capital-intelligence/pull/23).
 
 ### 2026-11-22T17:25:49+00:00 — Discovered
@@ -78,7 +90,7 @@ These events track official files found by the source monitor. A discovered or r
 - Reporting period: 2025-02-01 to 2025-02-28.
 - [Official PDF](<https://www.miami-airport.com/library/pdfdoc/Traffic%20Reports/2025/February%202025%20Monthly%20%20Calendar%20Yr%20Traffic%20Report.pdf>) · 1 PDF pages.
 - SHA-256: `04b71701aa04dd5ecd50802ac44e9fa25b0405a2de2eaa4eb3bc60e418d137bd`.
-- Dataset: not included. No project or financial records added by this event.
+- Dataset: these exact bytes are admitted in the `traffic_monthly` series (`data/traffic/`), not in the project registry. No project or financial records added by this event.
 - [Discovery pull request](https://github.com/jiajinz/mia-capital-intelligence/pull/23).
 
 ### 2026-11-22T17:25:49+00:00 — Discovered
@@ -88,7 +100,7 @@ These events track official files found by the source monitor. A discovered or r
 - Reporting period: 2025-06-01 to 2025-06-30.
 - [Official PDF](<https://www.miami-airport.com/library/pdfdoc/Traffic%20Reports/2025/June%202025%20Monthly%20%20Calendar%20Yr%20Traffic%20Report.pdf>) · 1 PDF pages.
 - SHA-256: `1c055398f5fd92f20d5688003f0cea2e5d1a42d63f6b4c20886562afc4208042`.
-- Dataset: not included. No project or financial records added by this event.
+- Dataset: these exact bytes are admitted in the `traffic_monthly` series (`data/traffic/`), not in the project registry. No project or financial records added by this event.
 - [Discovery pull request](https://github.com/jiajinz/mia-capital-intelligence/pull/23).
 
 ### 2026-11-22T17:25:49+00:00 — Discovered
@@ -98,7 +110,7 @@ These events track official files found by the source monitor. A discovered or r
 - Reporting period: 2025-01-01 to 2025-01-31.
 - [Official PDF](<https://www.miami-airport.com/library/pdfdoc/Traffic%20Reports/2025/January%202025%20Monthly%20%20Calendar%20Yr%20Traffic%20Report.pdf>) · 1 PDF pages.
 - SHA-256: `d701d25cb4d9364053810d8ff7adcaa4cbcbedd27e20d97c81e5d83d87bc7c67`.
-- Dataset: not included. No project or financial records added by this event.
+- Dataset: these exact bytes are admitted in the `traffic_monthly` series (`data/traffic/`), not in the project registry. No project or financial records added by this event.
 - [Discovery pull request](https://github.com/jiajinz/mia-capital-intelligence/pull/23).
 
 ### 2026-11-22T02:20:20+00:00 — Discovered
@@ -108,7 +120,7 @@ These events track official files found by the source monitor. A discovered or r
 - Reporting period: 2025-10-01 to 2025-10-31.
 - [Official PDF](<https://www.miami-airport.com/library/pdfdoc/Airport%20Stats/October%202025%20Monthly%20%20Calendar%20Yr%20Traffic%20Report.pdf>) · 1 PDF pages.
 - SHA-256: `7e3368b0d52a6db994cfa88682193043d7d30dc7718b32d6efc16f5e8db877ee`.
-- Dataset: not included. No project or financial records added by this event.
+- Dataset: these exact bytes are admitted in the `traffic_monthly` series (`data/traffic/`), not in the project registry. No project or financial records added by this event.
 - [Discovery pull request](https://github.com/jiajinz/mia-capital-intelligence/pull/14).
 
 ### 2026-11-22T02:20:20+00:00 — Discovered
@@ -118,7 +130,7 @@ These events track official files found by the source monitor. A discovered or r
 - Reporting period: 2025-07-01 to 2025-07-31.
 - [Official PDF](<https://www.miami-airport.com/library/pdfdoc/Airport%20Stats/July%202025%20Monthly%20%20Calendar%20Yr%20Traffic%20Report.pdf>) · 1 PDF pages.
 - SHA-256: `fcda35d15229611fc7a0f79222e13d828c227c2862559b95e34542eb2a027239`.
-- Dataset: not included. No project or financial records added by this event.
+- Dataset: these exact bytes are admitted in the `traffic_monthly` series (`data/traffic/`), not in the project registry. No project or financial records added by this event.
 - [Discovery pull request](https://github.com/jiajinz/mia-capital-intelligence/pull/14).
 
 ### 2026-11-22T02:20:20+00:00 — Discovered
@@ -128,7 +140,7 @@ These events track official files found by the source monitor. A discovered or r
 - Reporting period: 2026-02-01 to 2026-02-28.
 - [Official PDF](<https://www.miami-airport.com/library/pdfdoc/Airport%20Stats/FY%202025-2026/February%202026%20Monthly%20%20Calendar%20Yr%20Traffic%20Report.pdf>) · 1 PDF pages.
 - SHA-256: `bcd78015fd2526edb4328fdf0a3049d292f05df14f67baa8454a900ac70ea6c1`.
-- Dataset: not included. No project or financial records added by this event.
+- Dataset: these exact bytes are admitted in the `traffic_monthly` series (`data/traffic/`), not in the project registry. No project or financial records added by this event.
 - [Discovery pull request](https://github.com/jiajinz/mia-capital-intelligence/pull/14).
 
 ### 2026-11-22T02:20:20+00:00 — Discovered
@@ -138,7 +150,7 @@ These events track official files found by the source monitor. A discovered or r
 - Reporting period: 2026-05-01 to 2026-05-31.
 - [Official PDF](<https://www.miami-airport.com/library/pdfdoc/Airport%20Stats/FY%202025-2026/May%202026%20Monthly%20%20Calendar%20Yr%20Traffic%20Report.pdf>) · 1 PDF pages.
 - SHA-256: `28b27b9678872627d51ae6cae6457ed69eed12180c938f39c4f947e2754192e0`.
-- Dataset: not included. No project or financial records added by this event.
+- Dataset: these exact bytes are admitted in the `traffic_monthly` series (`data/traffic/`), not in the project registry. No project or financial records added by this event.
 - [Discovery pull request](https://github.com/jiajinz/mia-capital-intelligence/pull/14).
 
 ### 2026-11-22T02:20:20+00:00 — Discovered
@@ -148,7 +160,7 @@ These events track official files found by the source monitor. A discovered or r
 - Reporting period: 2026-08-01 to 2026-08-31.
 - [Official PDF](<https://www.miami-airport.com/library/pdfdoc/Airport%20Stats/FY%202025-2026/August%202026%20Monthly%20%20Calendar%20Yr%20Traffic%20Report.pdf>) · 1 PDF pages.
 - SHA-256: `8c4da02bef5bfe276bb7111cf564deb4a816f292aab0cfdd3a393896c7bba7e8`.
-- Dataset: not included. No project or financial records added by this event.
+- Dataset: these exact bytes are admitted in the `traffic_monthly` series (`data/traffic/`), not in the project registry. No project or financial records added by this event.
 - [Discovery pull request](https://github.com/jiajinz/mia-capital-intelligence/pull/14).
 
 ### 2026-11-22T02:20:20+00:00 — Discovered
@@ -158,7 +170,7 @@ These events track official files found by the source monitor. A discovered or r
 - Reporting period: 2026-04-01 to 2026-04-30.
 - [Official PDF](<https://www.miami-airport.com/library/pdfdoc/Airport%20Stats/FY%202025-2026/April%202026%20Monthly%20%20Calendar%20Yr%20Traffic%20Report.pdf>) · 1 PDF pages.
 - SHA-256: `6643bd26aae19fa141bde4f3cf2d19a0a0f0beacac27d58aaf11a86b3e4acb3a`.
-- Dataset: not included. No project or financial records added by this event.
+- Dataset: these exact bytes are admitted in the `traffic_monthly` series (`data/traffic/`), not in the project registry. No project or financial records added by this event.
 - [Discovery pull request](https://github.com/jiajinz/mia-capital-intelligence/pull/14).
 
 ### 2026-11-22T02:20:20+00:00 — Discovered
@@ -168,7 +180,7 @@ These events track official files found by the source monitor. A discovered or r
 - Reporting period: 2025-12-01 to 2025-12-31.
 - [Official PDF](<https://www.miami-airport.com/library/pdfdoc/Traffic%20Reports/2025/December%202025%20Monthly%20%20Calendar%20Yr%20Traffic%20Report.pdf>) · 1 PDF pages.
 - SHA-256: `b196b18fd716cf9136c8cc58a757a9d875a4602687dd9a35a3f05593bef5c5e9`.
-- Dataset: not included. No project or financial records added by this event.
+- Dataset: these exact bytes are admitted in the `traffic_monthly` series (`data/traffic/`), not in the project registry. No project or financial records added by this event.
 - [Discovery pull request](https://github.com/jiajinz/mia-capital-intelligence/pull/14).
 
 ### 2026-11-22T02:20:20+00:00 — Discovered
@@ -178,7 +190,7 @@ These events track official files found by the source monitor. A discovered or r
 - Reporting period: 2026-03-01 to 2026-03-31.
 - [Official PDF](<https://www.miami-airport.com/library/pdfdoc/Airport%20Stats/FY%202025-2026/March%202026%20Monthly%20%20Calendar%20Yr%20Traffic%20Report.pdf>) · 1 PDF pages.
 - SHA-256: `9291c0d6f847da1a778dc59489e04411c289751d45ba742e9e339f99076bae03`.
-- Dataset: not included. No project or financial records added by this event.
+- Dataset: these exact bytes are admitted in the `traffic_monthly` series (`data/traffic/`), not in the project registry. No project or financial records added by this event.
 - [Discovery pull request](https://github.com/jiajinz/mia-capital-intelligence/pull/14).
 
 ### 2026-11-22T02:20:20+00:00 — Discovered
@@ -188,7 +200,7 @@ These events track official files found by the source monitor. A discovered or r
 - Reporting period: 2026-09-01 to 2026-09-30.
 - [Official PDF](<https://www.miami-airport.com/library/pdfdoc/Airport%20Stats/FY%202025-2026/September%202026%20Monthly%20%20Calendar%20Yr%20Traffic%20Report.pdf>) · 1 PDF pages.
 - SHA-256: `c83971ae53024236c4532ac76512e9ca28eef864e86ea4f99215fb6388d825f4`.
-- Dataset: not included. No project or financial records added by this event.
+- Dataset: these exact bytes are admitted in the `traffic_monthly` series (`data/traffic/`), not in the project registry. No project or financial records added by this event.
 - [Discovery pull request](https://github.com/jiajinz/mia-capital-intelligence/pull/14).
 
 ### 2026-11-22T02:20:20+00:00 — Discovered
@@ -198,7 +210,7 @@ These events track official files found by the source monitor. A discovered or r
 - Reporting period: 2026-01-01 to 2026-01-31.
 - [Official PDF](<https://www.miami-airport.com/library/pdfdoc/Airport%20Stats/FY%202025-2026/January%202026%20Monthly%20%20Calendar%20Yr%20Traffic%20Report.pdf>) · 1 PDF pages.
 - SHA-256: `86bfac65411576b66676f1175277feb43918a84722960e8b63523306ecc477fc`.
-- Dataset: not included. No project or financial records added by this event.
+- Dataset: these exact bytes are admitted in the `traffic_monthly` series (`data/traffic/`), not in the project registry. No project or financial records added by this event.
 - [Discovery pull request](https://github.com/jiajinz/mia-capital-intelligence/pull/14).
 
 ### 2026-11-22T02:20:20+00:00 — Discovered
@@ -208,7 +220,7 @@ These events track official files found by the source monitor. A discovered or r
 - Reporting period: 2025-08-01 to 2025-08-31.
 - [Official PDF](<https://www.miami-airport.com/library/pdfdoc/Airport%20Stats/August%202025%20Monthly%20%20Calendar%20Yr%20Traffic%20Report.pdf>) · 1 PDF pages.
 - SHA-256: `ca1e9f294c1a34cf47713269bc224d7504aaae75f9a2d8b6cf242204d7c1d75a`.
-- Dataset: not included. No project or financial records added by this event.
+- Dataset: these exact bytes are admitted in the `traffic_monthly` series (`data/traffic/`), not in the project registry. No project or financial records added by this event.
 - [Discovery pull request](https://github.com/jiajinz/mia-capital-intelligence/pull/14).
 
 ### 2026-11-22T02:20:20+00:00 — Discovered
@@ -218,7 +230,7 @@ These events track official files found by the source monitor. A discovered or r
 - Reporting period: 2026-07-01 to 2026-07-31.
 - [Official PDF](<https://www.miami-airport.com/library/pdfdoc/Airport%20Stats/FY%202025-2026/July%202026%20Monthly%20%20Calendar%20Yr%20Traffic%20Report.pdf>) · 1 PDF pages.
 - SHA-256: `bbeb9c0b864e1aec3f61e6f9a4e46aa624c19898ef261906c9ab4a28dfef8d1d`.
-- Dataset: not included. No project or financial records added by this event.
+- Dataset: these exact bytes are admitted in the `traffic_monthly` series (`data/traffic/`), not in the project registry. No project or financial records added by this event.
 - [Discovery pull request](https://github.com/jiajinz/mia-capital-intelligence/pull/14).
 
 ### 2026-11-22T02:20:20+00:00 — Discovered
@@ -228,7 +240,7 @@ These events track official files found by the source monitor. A discovered or r
 - Reporting period: 2025-11-01 to 2025-11-30.
 - [Official PDF](<https://www.miami-airport.com/library/pdfdoc/Traffic%20Reports/2025/November%202025%20Monthly%20%20Calendar%20Yr%20Traffic%20Report.pdf>) · 1 PDF pages.
 - SHA-256: `a1d8d78fe82d132e84c63ed816040f1f1b7db7ed49fd232a0513e1d969f241f1`.
-- Dataset: not included. No project or financial records added by this event.
+- Dataset: these exact bytes are admitted in the `traffic_monthly` series (`data/traffic/`), not in the project registry. No project or financial records added by this event.
 - [Discovery pull request](https://github.com/jiajinz/mia-capital-intelligence/pull/14).
 
 ### 2026-11-22T02:20:20+00:00 — Discovered
@@ -238,7 +250,7 @@ These events track official files found by the source monitor. A discovered or r
 - Reporting period: 2025-09-01 to 2025-09-30.
 - [Official PDF](<https://www.miami-airport.com/library/pdfdoc/Airport%20Stats/September%202025%20Monthly%20%20Calendar%20Yr%20Traffic%20Report%20(002).pdf>) · 1 PDF pages.
 - SHA-256: `066a8c77226ecefea5d9cc38c6c93a11d59216c124fc1f53f9d8d61bf5743789`.
-- Dataset: not included. No project or financial records added by this event.
+- Dataset: these exact bytes are admitted in the `traffic_monthly` series (`data/traffic/`), not in the project registry. No project or financial records added by this event.
 - [Discovery pull request](https://github.com/jiajinz/mia-capital-intelligence/pull/14).
 
 ### 2026-11-22T02:20:20+00:00 — Discovered
@@ -248,7 +260,7 @@ These events track official files found by the source monitor. A discovered or r
 - Reporting period: 2026-06-01 to 2026-06-30.
 - [Official PDF](<https://www.miami-airport.com/library/pdfdoc/Airport%20Stats/FY%202025-2026/June%202026%20Monthly%20%20Calendar%20Yr%20Traffic%20Report.pdf>) · 1 PDF pages.
 - SHA-256: `da5577ed1f85fa11e75b40d28ec4c07396838fb40532978de61470cca16d81e4`.
-- Dataset: not included. No project or financial records added by this event.
+- Dataset: these exact bytes are admitted in the `traffic_monthly` series (`data/traffic/`), not in the project registry. No project or financial records added by this event.
 - [Discovery pull request](https://github.com/jiajinz/mia-capital-intelligence/pull/14).
 
 ### 2026-11-22T02:05:50+00:00 — Discovered
@@ -468,7 +480,7 @@ These events track official files found by the source monitor. A discovered or r
 - Reporting period: 2026-04-01 to 2026-06-30.
 - [Official PDF](<https://www.miamidade.gov/govaction/legistarfiles/Matters/Y2026/261824.pdf>) · 16 PDF pages.
 - SHA-256: `63ebc1cea03e8bdc7a557c3af66d3df050fd01ea3cb38bc4e0f74a2e7e6cfbd6`.
-- Dataset: not included. No project or financial records added by this event.
+- Dataset: this exact file version is already included; this event adds source provenance.
 - [Discovery pull request](https://github.com/jiajinz/mia-capital-intelligence/pull/12).
 
 ### 2026-11-22T01:57:34+00:00 — Discovered

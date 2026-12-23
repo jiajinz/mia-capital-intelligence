@@ -2,6 +2,8 @@
 name = "mia-capital-intelligence"
 version = "0.1.0"
 description = "Airport infrastructure and capital projects explorer"
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE"]
 requires-python = ">=3.13"
 dependencies = [
     "duckdb==1.4.3",
